@@ -51,23 +51,6 @@ namespace nest_interact {
     // maps leaders to vectors mapping local ranks to COMM_WORLD ranks
     RankMap* rankMap = new RankMap ();
     setupRankMap (mpi_get_rank (comm), rankMap);
-#if 0
-    std::ostringstream ostr;
-    ostr << "Rank " << mpi_get_rank (MPI_COMM_WORLD) << ": rankMap ";
-    for (RankMap::iterator i = rankMap->begin ();
-	 i != rankMap->end ();
-	 ++i)
-      {
-	ostr << i->first << ": ";
-	std::vector<int>& ranks = i->second;
-	for (std::vector<int>::iterator j = ranks.begin ();
-	     j != ranks.end ();
-	     ++j)
-	  ostr << *j << " ";
-	ostr << " ";
-      }
-    std::cout << ostr.str () << std::endl;
-#endif
 
     for (std::vector<Connector*>::iterator c = connectors.begin ();
 	 c != connectors.end ();
@@ -183,16 +166,6 @@ namespace nest_interact {
 	  }
 
       }
-
-#if 0
-    {
-      std::ostringstream ostr;
-      ostr << "Rank " << mpi_get_rank (MPI_COMM_WORLD) << ": block_ ranks ";
-      for (Blocks::iterator b = block_.begin (); b != block_.end (); ++b)
-	ostr << b->rank () << ' ';
-      std::cout << ostr.str () << std::endl;
-    }
-#endif
 
     delete rankMap;
 

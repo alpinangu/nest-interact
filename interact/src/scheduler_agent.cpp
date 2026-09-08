@@ -152,48 +152,6 @@ namespace nest_interact
 
   }
 
-
-#if 0
-  void
-  MulticommAgent::createMultiConnectors (Clock& localTime, MPI_Comm comm,
-      int leader, std::vector<Connector*>& connectors)
-  {
-    multiBuffer_ = new MultiBuffer (comm, leader, connectors);
-    multiConnectors.resize (Connector::idRange ());
-    multiProxies = new std::vector<bool>;
-    multiProxies->resize (Connector::proxyIdRange ());
-
-    for (unsigned int self_node = 0; self_node < scheduler_->nApplications ();
-        ++self_node)
-      {
-
-        scheduler_->reset (self_node);
-
-        if (!create (localTime))
-          scheduler_->pushForward ();
-
-        localTime.ticks (-1);
-
-        for (int i = 0; i < N_PLANNING_CYCLES; ++i)
-          {
-            localTime.tick ();
-            if (!create (localTime))
-              scheduler_->pushForward ();
-
-          }
-
-        //finalize
-        schedule.clear ();
-
-        localTime.reset ();
-      }
-
-    scheduler_->reset (-1);
-    delete multiProxies;
-  }
-
-#endif
-
   std::vector<Connector*>
   MulticommAgent::connectorsFromMultiId (unsigned int multiId)
   {
@@ -206,52 +164,6 @@ namespace nest_interact
         }
     return connectors;
   }
-
-#if 0
-  bool
-  MulticommAgent::create (MUSIC::Clock &localTime)
-  {
-    std::vector<MultiCommObject>::iterator comm;
-    bool continue_;
-    do
-      {
-        continue_ = fillSchedule ();
-        for (comm = schedule.begin ();
-            comm != schedule.end () && (*comm).time <= localTime;
-            ++comm)
-          {
-            unsigned int multiId = (*comm).multiId ();
-            if (multiId != 0)
-              {
-                if (multiConnectors[multiId] == NULL)
-                  {
-                    std::vector<Connector*> connectors = connectorsFromMultiId (
-                        multiId);
-                    multiConnectors[multiId] = new MultiConnector (multiBuffer_,
-                        connectors);
-                  }
-              }
-            else
-              {
-                unsigned int proxyId = (*comm).proxyId ();
-                if (proxyId != 0 && ! (*multiProxies)[proxyId])
-                  {
-                    //  std::cout << "Rank " << mpi_get_rank (MPI_COMM_WORLD)
-                    //      << ": Proxy " << proxyId << std::endl;
-		    MPI_Comm newcomm;
-                    MPI_Comm_create (MPI_COMM_WORLD, MPI_GROUP_EMPTY, &newcomm);
-                    MPI_Barrier (MPI_COMM_WORLD);
-                    (*multiProxies)[proxyId] = true;
-                  }
-              }
-          }
-        schedule.erase (schedule.begin (), comm);
-      }
-    while (continue_ && schedule.empty ());
-    return !schedule.empty ();
-  }
-
-#endif
 
   bool
   MulticommAgent::tick (nest_interact::Clock &localTime)
@@ -315,10 +227,6 @@ namespace nest_interact
     SConnectionPV nextSConnections;
     do
       {
-#if 0
-        if (last_sconn.data ().isLoopConnected
-            || scheduler_->isLocalConnection (last_sconn))
-#endif
           nextSConnections.push_back (
               std::make_pair (last_sconn, last_sconn.data ()));
 
@@ -388,17 +296,6 @@ namespace nest_interact
     schedule.push_back (MultiCommObject (time,  multiId , proxyId));
   }
 
-#if 0
-  void
-  MulticommAgent::preFinalize (std::set<int> &cnn_ports)
-  {
-    for (std::vector<MultiConnector*>::iterator m = multiConnectors.begin ();
-        m != multiConnectors.end (); ++m)
-      if (*m != NULL)
-        cnn_ports.insert ( (*m)->connectorCode ());
-  }
-#endif
-
   void
   MulticommAgent::finalize (std::set<int> &cnn_ports)
   {
@@ -431,35 +328,14 @@ namespace nest_interact
             if (multiId != 0)
               {
                 MultiConnector* m = multiConnectors[multiId];
-#if 0
-                if (cnn_ports.find (m->connectorCode ()) == cnn_ports.end ())
-                  continue;
-#endif
                 if (m->isFinalized ())
                 // an output port was finalized in tick ()
                   {
-#if 0
-                    cnn_ports.erase (m->connectorCode ());
-#endif
                     std::vector<Connector*> conns = connectorsFromMultiId (multiId);
                     std::vector<Connector *>::iterator it;
                     for(it = conns.begin(); it != conns.end(); ++it)
                       cnn_ports.erase ((*it)->receiverPortCode());
                     continue;
-#if 0
-                    // Sometimes the scheduler fails to generate all
-                    // multiConnectors during finalization.  Here, we
-                    // weed out multiConnectors that were finalized as
-                    // a consequence of the finalization of m.
-                    for (std::vector<MultiConnector*>::iterator m =
-                        multiConnectors.begin (); m != multiConnectors.end ();
-                        ++m)
-                      if (*m != NULL
-                          && (cnn_ports.find ( (*m)->connectorCode ())
-                              != cnn_ports.end ()) && (*m)->isFinalized ())
-                        cnn_ports.erase ( (*m)->connectorCode ());
-                    continue;
-#endif
                   }
                 // finalize () needs to come after isFinalized check
                 // since it can itself set finalized state

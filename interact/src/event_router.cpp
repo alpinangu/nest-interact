@@ -56,14 +56,6 @@ namespace nest_interact {
 	buffer_ = static_cast<char*> (buffer);
 	return;
       }
-#if 0
-    if (size - size_ != extra_.size ())
-      std::cout << "Rank " << mpi_get_rank (MPI_COMM_WORLD)
-		<< ": DirectRouter: Had " << extra_.size ()
-		<< " extra spike space, size changed from "
-		<< size_ << " to " << size << " = " << size - size_
-		<< std::endl;
-#endif
     assert (size - size_ == extra_.size ());
     buffer_ = static_cast<char*> (buffer);
     memcpy (buffer_ + size_, &extra_[0], extra_.size ());

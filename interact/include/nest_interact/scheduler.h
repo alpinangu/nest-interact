@@ -143,29 +143,6 @@ namespace nest_interact
 
     void reset (int self_node);
 
-#if 0
-    void createMultiConnectors (Clock localTime,
-        std::vector<Connector*>& connectors,
-        MultiBuffer* multiBuffer,
-        std::vector<MultiConnector*>& multiConnectors);
-    void createMultiConnNext (int self_node,
-        Clock& localTime,
-        std::vector<Connector*>& connectors,
-        MultiBuffer* multiBuffer,
-        std::vector<std::pair<double, Connector *> > &schedule);
-    void createMultiConnStep (int self_node,
-        Clock& localTime,
-        std::vector<Connector*>& connectors,
-        MultiBuffer* multiBuffer,
-        std::vector<MultiConnector*>& multiConnectors,
-        std::vector<bool>& multiProxies,
-        std::vector<Connector*>& cCache,
-        std::vector<std::pair<double, Connector *> > &schedule,
-        bool finalize);
-    void nextCommunication (Clock& localTime,
-        std::vector<std::pair<double, Connector *> > &schedule);
-
-#endif
     void setAgent (SchedulerAgent* agent);
 
     void initializeAgentState ();
