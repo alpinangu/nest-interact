@@ -1,0 +1,47 @@
+/*
+ *  This file is part of MUSIC.
+ *  Copyright (C) 2008, 2009 INCF
+ *
+ *  MUSIC is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  MUSIC is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include <nest_interact/EventInPort.h>
+
+void
+EventInPort::init( nest_interact::Setup* setup, char* port_name )
+{
+
+  port = setup->publishEventInput( port_name );
+
+  // get dimensions of data
+  if ( port->hasWidth() )
+  {
+    input_dim = port->width();
+  }
+  else
+  {
+    std::cout << "ERROR: Port-width not defined" << std::endl;
+    std::exit( -1 );
+  }
+
+  // map linear index to event out port
+  nest_interact::LinearIndex l_index( 0, input_dim );
+  port->map( &l_index, this, 0.003, 1 );
+}
+
+void
+EventInPort::operator()( double t, nest_interact::GlobalIndex id )
+{
+  spikes.push( Event( t, id ) );
+}
