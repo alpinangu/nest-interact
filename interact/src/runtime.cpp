@@ -302,65 +302,7 @@ namespace nest_interact
         preCommunication.begin (); c != preCommunication.end (); ++c)
       (*c)->preCommunication ();
 
-#if 1
     scheduler->tick (localTime);
-#else
-    if (!schedule.empty ())
-    while (schedule[0].first <= localTime.time())
-      {
-        std::vector< std::pair<double, Connector*> >::iterator comm;
-        for (comm = schedule.begin ();
-            comm != schedule.end() && comm->first <= localTime.time ();
-            ++comm)
-          {
-            if (comm->second == NULL || comm->second->isFinalized ())
-            continue;
-
-            Connector* connector = comm->second;
-
-            if (!connector->idFlag ())
-              {
-                // here standard connectors are handled
-                connector->tick ();
-                continue;
-              }
-
-            // all multiconnector code should go into scheduler
-            // this is a temporary solution
-            int remoteLeader = connector->remoteLeader ();
-            bool direction = connector->isInput ();
-            unsigned int multiId = connector->idFlag ();
-            //cCache.push_back (connector);
-            // yes, horrible quadratic algorithm for now
-            for (std::vector< std::pair<double, Connector*> >::iterator c
-                = comm + 1;
-                c != schedule.end () && c->first <= localTime.time();
-                ++c)
-              {
-                if (c->second != NULL
-                    && c->second->idFlag ()
-                    && c->second->remoteLeader () == remoteLeader
-                    && c->second->isInput () == direction)
-                  {
-                    //cCache.push_back (c->second);
-                    multiId |= c->second->idFlag ();
-                    c->second = NULL;// taken
-                  }
-              }
-
-            //if (mpi_get_rank (MPI_COMM_WORLD) == 2)
-            //  std::cout << "multiId = " << multiId << std::endl;
-            if (multiConnectors[multiId] == NULL)
-              {
-                assert (0);
-              }
-            multiConnectors[multiId]->tick ();
-            //cCache.clear ();
-          }
-        schedule.erase (schedule.begin (), comm);
-        scheduler->nextCommunication (localTime, schedule);
-      }*/
-#endif
 
     // ContInputConnectors write data to application here
     for (std::vector<PostCommunicationConnector*>::iterator c =

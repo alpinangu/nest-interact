@@ -316,7 +316,6 @@ namespace nest_interact
                     break;
                   }
               }
-#if 1
             if (!foundLocalConnector)
               {
                 if (descr.multiComm)
@@ -328,7 +327,6 @@ namespace nest_interact
                   connector = new ProxyConnector ();
               }
 
-#endif
             conn_data_[k].descr = descr;
             conn_data_[k].connector = connector;
             conn_data_[k].nextSend.configure (pre.data ().localTime.timebase (),

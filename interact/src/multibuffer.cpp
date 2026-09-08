@@ -835,18 +835,10 @@ namespace nest_interact {
   dumprecvc (std::string id, int* recvc, int* displs, int n)
   {
     std::ostringstream ostr;
-#if 1
     ostr << "Rank " << mpi_get_rank (MPI_COMM_WORLD) << ": "
 	 << id << ": Allgather " << *recvc;
     for (int i = 1; i < n; ++i)
       ostr << ", " << recvc[i];
-#else
-    ostr << "Rank " << mpi_get_rank (MPI_COMM_WORLD) << ": "
-	 << id << ": Allgather "
-	 << *displs << ':' << *recvc;
-    for (int i = 1; i < n; ++i)
-      ostr << ", " << displs[i] << ':' << recvc[i];
-#endif
     ostr << std::endl;
     std::cout << ostr.str () << std::flush;
   }
