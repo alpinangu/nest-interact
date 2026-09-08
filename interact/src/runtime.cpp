@@ -117,17 +117,6 @@ namespace nest_interact
     isInstantiated_ = false;
   }
 
-
-  bool
-  Runtime::needsMultiCommunication ()
-  {
-    std::vector<Connector*>::iterator c;
-    for (c = connectors.begin (); c != connectors.end (); ++c)
-      if ((*c)->needsMultiCommunication ())
-	return true;
-    return false;
-  }
-
   void
   Runtime::takeTickingPorts (Setup* s)
   {
