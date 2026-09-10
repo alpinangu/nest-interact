@@ -1,0 +1,8 @@
+# Build and local installation directories
+/build/
+/build_dir/
+/_build/
+/install/
+
+# macOS
+.DS_Store
