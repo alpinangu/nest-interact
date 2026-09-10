@@ -1,0 +1,80 @@
+set(interact_sources
+  src/array_data.cpp
+  src/connection.cpp
+  src/event_routing_map.cpp
+  src/linear_index.cpp
+  src/sampler.cpp
+  src/subconnector.cpp
+  src/BIFO.cpp
+  src/connector.cpp
+  src/FIBO.cpp
+  src/mpi_utils.cpp
+  src/scheduler_agent.cpp
+  src/temporal.cpp
+  src/clock.cpp
+  src/distributor.cpp
+  src/index_map_factory.cpp
+  src/multibuffer.cpp
+  src/scheduler.cpp
+  src/collector.cpp
+  src/index_map.cpp
+  src/parse.cpp
+  src/setup.cpp
+  src/configuration.cpp
+  src/event_router.cpp
+  src/port.cpp
+  src/spatial.cpp
+  src/runtime.cpp
+  src/permutation_index.cpp
+  src/predict_rank.cpp
+  src/mpidep.cpp
+  src/ContInPort.cpp
+  src/EventOutPort.cpp
+  src/encoder_runner.cpp
+  src/ContOutPort.cpp
+  src/EventInPort.cpp
+  src/decoder_runner.cpp
+  )
+
+add_library(nest-interact SHARED
+${interact_sources}
+)
+
+set_target_properties(nest-interact PROPERTIES
+EXPORT_NAME NESTInteract
+)
+
+
+target_include_directories(nest-interact
+PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+
+
+target_link_libraries(nest-interact
+PUBLIC
+    MPI::MPI_CXX
+
+PRIVATE
+    interact_common
+)
+
+
+install(
+TARGETS nest-interact
+EXPORT NESTInteractTargets
+
+ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+
+install(
+DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
+DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+
+FILES_MATCHING
+    PATTERN "*.h"
+)

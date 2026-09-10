@@ -1,0 +1,56 @@
+cmake_minimum_required(VERSION 3.19)
+
+project(
+  NESTInteract
+  VERSION 1.0
+  LANGUAGES CXX
+)
+
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(MPI REQUIRED COMPONENTS CXX)
+
+add_subdirectory(interact-common)
+add_subdirectory(interact)
+
+set(NESTInteract_CMAKE_INSTALL_DIR
+    "${CMAKE_INSTALL_LIBDIR}/cmake/NESTInteract"
+)
+
+install(
+  EXPORT NESTInteractTargets
+  FILE NESTInteractTargets.cmake
+  NAMESPACE NESTInteract::
+  DESTINATION "${NESTInteract_CMAKE_INSTALL_DIR}"
+)
+
+configure_package_config_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/NESTInteractConfig.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/NESTInteractConfig.cmake"
+
+  INSTALL_DESTINATION
+    "${NESTInteract_CMAKE_INSTALL_DIR}"
+)
+
+write_basic_package_version_file(
+  "${CMAKE_CURRENT_BINARY_DIR}/NESTInteractConfigVersion.cmake"
+
+  VERSION
+    "${PROJECT_VERSION}"
+
+  COMPATIBILITY
+    SameMajorVersion
+)
+
+install(
+  FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/NESTInteractConfig.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/NESTInteractConfigVersion.cmake"
+
+  DESTINATION
+    "${NESTInteract_CMAKE_INSTALL_DIR}"
+)
