@@ -24,11 +24,11 @@
 #include <vector>
 
 // Includes from nest_interact:
-#include <nest/multi_network/clock.h>
-#include <nest/multi_network/connector.h>
-#include <nest/multi_network/multibuffer.h>
-#include <multi_network_common/application_map.h>
-#include <nest/multi_network/temporal.h>
+#include <nest_interact/clock.h>
+#include <nest_interact/connector.h>
+#include <nest_interact/multibuffer.h>
+#include <interact-common/application_map.h>
+#include <nest_interact/temporal.h>
 
 namespace nest_interact
 {

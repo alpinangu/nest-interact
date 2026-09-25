@@ -27,7 +27,7 @@
 #include <nest_interact/FIBO.h>
 #include <nest_interact/event.h>
 #include <nest_interact/spatial.h>
-#include <nest_interact/connectivity.h>
+#include <interact-common/connectivity.h>
 #include <nest_interact/sampler.h>
 #include <nest_interact/collector.h>
 #include <nest_interact/distributor.h>

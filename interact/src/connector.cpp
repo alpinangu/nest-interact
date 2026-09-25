@@ -18,7 +18,7 @@
 
 #include <nest_interact/connector.h>
 #include <nest_interact/debug.h>
-#include <nest_interact-common/error.h>
+#include <interact-common/error.h>
 #include <nest_interact/communication.h>
 #include <nest_interact/event_router.h>
 

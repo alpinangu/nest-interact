@@ -24,8 +24,8 @@
 #include <map>
 
 // Includes from nest_interact:
-#include <nest_interact/application_map.h>
-#include <nest_interact/connectivity.h>
+#include <interact-common/application_map.h>
+#include <interact-common/connectivity.h>
 
 namespace nest_interact 
 {

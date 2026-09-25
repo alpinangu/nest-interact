@@ -15,11 +15,11 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#include <nest_interactk/setup.h>
+#include <nest_interact/setup.h>
 
 #include <nest_interact/mpi_utils.h>
 #include <nest_interact/runtime.h>
-#include <nnest_interact/parse.h>
+#include <nest_interact/parse.h>
 #include <interact-common/error.h>
 #include <interact-common/ioutils.h>
 

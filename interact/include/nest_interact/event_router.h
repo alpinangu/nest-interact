@@ -28,7 +28,7 @@
 #include <nest_interact/index_map.h>
 #include <nest_interact/event.h>
 #include <nest_interact/interval_tree.h>
-#include <nnest_interact/interval_table.h>
+#include <nest_interact/interval_table.h>
 
 #define MUSIC_ITABLE_FLAVOR MUSIC_SCATTERED
 namespace nest_interact {
@@ -248,6 +248,6 @@ namespace nest_interact {
     }
   };
 
-// namespace nest_interact
+} // namespace nest_interact
 
 #endif //* EVENT_ROUTER_H */
