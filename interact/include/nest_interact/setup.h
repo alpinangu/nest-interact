@@ -122,9 +122,9 @@ namespace nest_interact {
 
     void fullInit ();
 
-    nest_mn::ConnectivityInfo* portConnectivity (const std::string localName);
+    nest_interact::ConnectivityInfo* portConnectivity (const std::string localName);
 
-    nest_mn::ApplicationMap* applicationMap ();
+    nest_interact::ApplicationMap* applicationMap ();
 
     int applicationColor();
 
@@ -134,12 +134,12 @@ namespace nest_interact {
 
     int nProcs ();
 
-    nest_mn::ConnectivityInfo::PortDirection
+    nest_interact::ConnectivityInfo::PortDirection
     portDirection (const std::string localName);
 
     int portWidth (const std::string localName);
 
-    nest_mn::PortConnectorInfo portConnections (const std::string localName);
+    nest_interact::PortConnectorInfo portConnections (const std::string localName);
 
     std::vector<Port*>* ports ()
     {

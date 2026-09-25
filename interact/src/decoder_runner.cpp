@@ -32,7 +32,7 @@ DecoderRunner::run( int argc, char** argv )
 void
 DecoderRunner::init( int argc, char** argv )
 {
-  setup = new nest_mn::Setup( argc, argv );
+  setup = new nest_interact::Setup( argc, argv );
 
   setup->config( "stoptime", &stoptime );
   setup->config( "timestep", &timestep );
@@ -55,7 +55,7 @@ DecoderRunner::init( int argc, char** argv )
 void
 DecoderRunner::run_loop()
 {
-  runtime = new nest_mn::Runtime( setup, timestep );
+  runtime = new nest_interact::Runtime( setup, timestep );
   tick_count = 0;
 
   for ( ; runtime->time() < stoptime; )
@@ -76,7 +76,7 @@ DecoderRunner::tick()
     int id = port_in->spikes.top().id;
     double t = port_in->spikes.top().t;
 
-    window_spikes.push_back( nest_mn::DecodedSpike( id, t ) );
+    window_spikes.push_back( nest_interact::DecodedSpike( id, t ) );
 
     port_in->spikes.pop();
   }

@@ -37,7 +37,7 @@ namespace nest_interact {
    */
   class Collector {
   public: //for BG compiler
-    class Interval : public nest_mn::Interval {
+    class Interval : public nest_interact::Interval {
     public:
       Interval (IndexInterval& interval);
       bool operator< (const Interval& ref) const
@@ -49,7 +49,7 @@ namespace nest_interact {
       void setLength (int length) { setEnd (length); }
     };
 private:
-    class IntervalCalculator : public IntervalTree<int, nest_mn::Interval, int>::Action {
+    class IntervalCalculator : public IntervalTree<int, nest_interact::Interval, int>::Action {
       Interval& interval_;
       int elementSize_;
     public:
@@ -65,7 +65,7 @@ private:
     int maxsize_;
     BufferMap buffers;
 
-    IntervalTree<int, nest_mn::Interval, int>* buildTree ();
+    IntervalTree<int, nest_interact::Interval, int>* buildTree ();
   public:
     // caller manages deallocation but guarantees existence
     /* remedius

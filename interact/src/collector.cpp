@@ -42,11 +42,11 @@ namespace nest_interact {
   }
   
 
-  IntervalTree<int, nest_mn::Interval, int>*
+  IntervalTree<int, nest_interact::Interval, int>*
   Collector::buildTree ()
   {
-    IntervalTree<int, nest_mn::Interval, int>* tree
-      = new IntervalTree<int, nest_mn::Interval, int> ();
+    IntervalTree<int, nest_interact::Interval, int>* tree
+      = new IntervalTree<int, nest_interact::Interval, int> ();
     
     IndexMap* indices = dataMap->indexMap ();
     for (IndexMap::iterator i = indices->begin ();
@@ -90,7 +90,7 @@ namespace nest_interact {
   void
   Collector::initialize ()
   {
-    IntervalTree<int, nest_mn::Interval, int>* tree = buildTree ();
+    IntervalTree<int, nest_interact::Interval, int>* tree = buildTree ();
     
     for (BufferMap::iterator b = buffers.begin (); b != buffers.end (); ++b)
       {
