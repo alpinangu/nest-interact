@@ -14,8 +14,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(MPI REQUIRED COMPONENTS CXX)
 
+if(SKBUILD)
+  set(python_build_default ON)
+else()
+  set(python_build_default OFF)
+endif()
+option(NESTInteract_BUILD_PYTHON "Build the interact Python package" ${python_build_default})
+
 add_subdirectory(interact-common)
 add_subdirectory(interact)
+if(NESTInteract_BUILD_PYTHON)
+  add_subdirectory(pyinteract)
+endif()
 
 set(NESTInteract_CMAKE_INSTALL_DIR
     "${CMAKE_INSTALL_LIBDIR}/cmake/NESTInteract"
