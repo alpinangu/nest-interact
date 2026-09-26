@@ -21,10 +21,7 @@
 #include <cstring>
 #include <sstream>
 #include <fstream>
-
-extern "C" {
-#include <stdlib.h>
-}
+#include <cstdlib>
 
 #include <nest_interact/mpidep.h>
 
@@ -77,7 +74,7 @@ getRank (int argc, char *argv[])
   return rank;
 #endif
 #ifdef MPICH2
-  char *pmi_rank = getenv("PMI_RANK");
+  char *pmi_rank = std::getenv("PMI_RANK");
   int rank;
   if (pmi_rank==NULL)
     return -1;
@@ -105,9 +102,9 @@ getRank (int argc, char *argv[])
   return seenP4arg ? 0 : -1;
 #endif
 #ifdef OPENMPI
-  char* vpid = getenv ("OMPI_MCA_ns_nds_vpid");
+  char* vpid = std::getenv ("OMPI_MCA_ns_nds_vpid");
   if (vpid == NULL)
-    vpid = getenv ("OMPI_COMM_WORLD_RANK");
+    vpid = std::getenv ("OMPI_COMM_WORLD_RANK");
   if (vpid == NULL)
     return -1;
   std::istringstream iss (vpid);
@@ -120,7 +117,7 @@ getRank (int argc, char *argv[])
   int nid;
   fnid >> nid;
   fnid.close ();
-  std::ifstream fnids (getenv ("MUSIC_NODEFILE"));
+  std::ifstream fnids (std::getenv ("MUSIC_NODEFILE"));
   int n = 0;
   int i;
   while (fnids)
@@ -144,12 +141,12 @@ std::string
 getSharedDir ()
 {
   std::ostringstream dirname;
-  char* musicSharedDir = getenv ("MUSIC_SHARED_DIR");
+  char* musicSharedDir = std::getenv ("MUSIC_SHARED_DIR");
   if (musicSharedDir)
     dirname << musicSharedDir;
   else
     {
-      char* home = getenv ("HOME");
+      char* home = std::getenv ("HOME");
       dirname << home;
     }
   return dirname.str ();
