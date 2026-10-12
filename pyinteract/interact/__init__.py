@@ -16,3 +16,5 @@ if sys.platform == "linux":
         sys.setdlopenflags(flags)
 else:
     from .pyinteract import *
+
+from .launch import launch
