@@ -1,0 +1,41 @@
+applications:
+  gym:
+    binary: ./Env.py
+    np: 1
+
+  nest:
+    binary: ./networks.py
+    np: 3
+
+  encoder:
+    binary: ./Encoder.py
+    np: 1
+
+  decoder:
+    binary: ./Decoder.py
+    np: 1
+
+connections:
+  - sender: gym.out
+    receiver: encoder.in
+    width: 1
+
+  - sender: encoder.out
+    receiver: nest.in
+    width: 20
+
+  - sender: encoder.reward_out
+    receiver: nest.reward_in
+    width: 1
+
+  - sender: nest.out
+    receiver: decoder.in
+    width: 20
+
+  - sender: decoder.out
+    receiver: gym.in
+    width: 1
+
+global_variables:
+  stoptime: "120"
+  timestep: "0.001"
