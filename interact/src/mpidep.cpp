@@ -22,36 +22,18 @@
 #include <sstream>
 #include <fstream>
 #include <cstdlib>
+#include <mpi.h>
 
 #include <nest_interact/mpidep.h>
 
-// Implementation-dependent code
-
-#ifndef CRAY_XE6
-#ifdef HAVE_RTS_GET_PERSONALITY
-#define BGL
-#else
-#ifdef HAVE_OMPI_COMM_FREE
+#if defined(OMPI_MAJOR_VERSION)
 #define OPENMPI
-#else
-#ifdef HAVE_MPICH2
+#elif defined(HAVE_MPICH2)
 #define MPICH2
 #else
 #define MPICH
 #endif
-#endif
-#endif
-#endif
 
-#ifdef BGL
-#include <rts.h>
-#endif
-
-#ifdef CRAY_XE6
-extern "C" {
-#include <sched.h>
-}
-#endif
 
 /*
  * Predict the local MPI process rank before having called MPI_Init
@@ -63,74 +45,47 @@ extern "C" {
  */ 
 
 int
-getRank (int argc, char *argv[])
+getRank(int argc, char* argv[])
 {
-#ifdef BGL
-  BGLPersonality p;
-  rts_get_personality (&p, sizeof (p));
-  int pid = rts_get_processor_id ();
-  unsigned int rank, np;
-  rts_rankForCoordinates (p.xCoord, p.yCoord, p.zCoord, pid, &rank, &np);
-  return rank;
-#endif
-#ifdef MPICH2
-  char *pmi_rank = std::getenv("PMI_RANK");
-  int rank;
-  if (pmi_rank==NULL)
-    return -1;
-  else {
-    rank = atoi(pmi_rank);
-    if (rank<0) return -1;
-    return rank;
-  }
-#endif
-#ifdef MPICH
-  int seenP4arg = 0;
-  int rank;
-  const std::string rankopt = "-p4rmrank";
-  for (int i = argc - 2; i > 0; --i)
-    {
-      if (!strncmp (argv[i], "-p4", 3))
-	seenP4arg = 1;
-      if (argv[i] == rankopt)
-	{
-	  std::istringstream iss (argv[i + 1]);
-	  iss >> rank;
-	  return rank;
-	}
-    }
-  return seenP4arg ? 0 : -1;
-#endif
 #ifdef OPENMPI
-  char* vpid = std::getenv ("OMPI_MCA_ns_nds_vpid");
-  if (vpid == NULL)
-    vpid = std::getenv ("OMPI_COMM_WORLD_RANK");
-  if (vpid == NULL)
-    return -1;
-  std::istringstream iss (vpid);
-  int rank;
-  iss >> rank;
-  return rank;
-#endif
-#ifdef CRAY_XE6
-  std::ifstream fnid ("/proc/cray_xt/nid");
-  int nid;
-  fnid >> nid;
-  fnid.close ();
-  std::ifstream fnids (std::getenv ("MUSIC_NODEFILE"));
-  int n = 0;
-  int i;
-  while (fnids)
+    char* vpid = std::getenv("OMPI_MCA_ns_nds_vpid");
+    if (vpid == NULL)
+        vpid = std::getenv("OMPI_COMM_WORLD_RANK");
+    if (vpid == NULL)
+        return -1;
+
+    std::istringstream iss(vpid);
+    int rank;
+    iss >> rank;
+    return rank;
+
+#elif defined(MPICH2)
+    char* pmi_rank = std::getenv("PMI_RANK");
+    if (pmi_rank == NULL)
+        return -1;
+
+    int rank = std::atoi(pmi_rank);
+    return rank < 0 ? -1 : rank;
+
+#else
+    int seenP4arg = 0;
+    const std::string rankopt = "-p4rmrank";
+
+    for (int i = argc - 2; i > 0; --i)
     {
-      fnids >> i;
-      if (i == nid)
-	{
-	  int core = sched_getcpu ();
-	  return 24 * n + core;
-	}
-      ++n;
+        if (!strncmp(argv[i], "-p4", 3))
+            seenP4arg = 1;
+
+        if (argv[i] == rankopt)
+        {
+            std::istringstream iss(argv[i + 1]);
+            int rank;
+            iss >> rank;
+            return rank;
+        }
     }
-  return -1;
+
+    return seenP4arg ? 0 : -1;
 #endif
 }
 

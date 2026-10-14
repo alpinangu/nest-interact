@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CONNECTION_H
-#define CONNECTION_H
+#ifndef NEST_INTERACT_CONNECTION_H
+#define NEST_INTERACT_CONNECTION_H
 
 // C++ includes:
 
@@ -71,4 +71,4 @@ namespace nest_interact {
 
 } // namespace nest_interact
 
-#endif /* COMMUNICATION_H */
+#endif /* NEST_INTERACT_CONNECTION_H */

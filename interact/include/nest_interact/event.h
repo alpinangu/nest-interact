@@ -21,8 +21,8 @@
  */
 
 
-#ifndef EVENT_H
-#define EVENT_H
+#ifndef NEST_INTERACT_EVENT_H
+#define NEST_INTERACT_EVENT_H
 
 
 #include <nest_interact/index_map.h>
@@ -105,4 +105,4 @@ namespace nest_interact {
 } // namespace nest_interact
 
 
-#endif /* EVENT_H */
+#endif /* NEST_INTERACT_EVENT_H */
