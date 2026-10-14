@@ -1,0 +1,20 @@
+applications:
+  from:
+    binary: ./eventsource.py
+    np: 2
+
+  to:
+    binary: ./eventlogger.py
+    np: 2
+
+connections:
+  - sender: from.out
+    receiver: to.in
+    width: 10
+
+global_variables:
+  stoptime: 5.0
+  timestep: 0.5
+  buffer: 1
+  events: 50
+  errorAt: -1

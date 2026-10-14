@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import nest_multi_network as mn
+import interact as mn
 from itertools import groupby, takewhile
 import sys
 

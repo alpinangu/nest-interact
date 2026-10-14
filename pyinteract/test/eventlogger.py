@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 
-import nest_multi_network as mn
+import interact
 import sys
 from itertools import takewhile
 
-setup = mn.Setup()
+setup = interact.Setup()
 stoptime = setup.config("stoptime")
 timestep = setup.config("timestep")
 buf = setup.config("buffer")
@@ -38,12 +38,12 @@ def eventfunc(d, t, i):
                      format(rank, i, d, time))
 
 inp.map(eventfunc, 
-        mn.Index.GLOBAL, 
+        interact.Index.GLOBAL, 
         base=firstId, 
         size=local,
         maxBuffered=buf)
 
-runtime = mn.Runtime(setup, timestep)
+runtime = interact.Runtime(setup, timestep)
 times = takewhile(lambda t: t <= stoptime, runtime)
 for time in times:
     pass
