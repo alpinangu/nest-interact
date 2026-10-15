@@ -22,7 +22,7 @@
 
 
 #include <cstring>
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 
 namespace nest_interact {
 

@@ -34,6 +34,10 @@ set(interact_sources
   src/ContOutPort.cpp
   src/EventInPort.cpp
   src/decoder_runner.cpp
+  src/application_map.cpp
+  src/connectivity.cpp
+  src/error.cpp
+  src/ioutils.cpp
   )
 
 add_library(nest-interact SHARED
@@ -56,9 +60,6 @@ PUBLIC
 target_link_libraries(nest-interact
 PUBLIC
     MPI::MPI_CXX
-
-PRIVATE
-    interact_common
 )
 
 

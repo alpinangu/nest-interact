@@ -20,7 +20,7 @@
 #include <nest_interact/debug.h>
 #include <nest_interact/array_data.h>
 #include <nest_interact/index_map_factory.h>
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 #include <nest_interact/mpi_utils.h>
 
 #include <cstring>

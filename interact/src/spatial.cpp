@@ -22,7 +22,7 @@
 #include <nest_interact/debug.h>
 #include <nest_interact/communication.h>
 #include <nest_interact/connector.h> // used only for debugging
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 
 namespace nest_interact {
 

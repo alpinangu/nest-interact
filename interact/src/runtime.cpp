@@ -20,7 +20,7 @@
 #include <nest_interact/runtime.h>
 #include <nest_interact/temporal.h>
 #include <nest_interact/connection.h>
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 
 #include <algorithm>
 #include <mpi.h>

@@ -31,7 +31,7 @@
 #include <nest_interact/connector.h>
 #include <nest_interact/sampler.h>
 #include <nest_interact/event_routing_map.h>
-#include <interact-common/connectivity.h>
+#include <nest_interact/connectivity.h>
 #include <nest_interact/spatial.h>
 
 namespace nest_interact {

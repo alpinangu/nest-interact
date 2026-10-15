@@ -24,8 +24,8 @@ extern "C" {
 #include <stdlib.h>
 }
 
-#include <interact-common/ioutils.h>
-#include <interact-common/error.h>
+#include <nest_interact/ioutils.h>
+#include <nest_interact/error.h>
 #include <iostream>
 #include <fstream>
 

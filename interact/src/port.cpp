@@ -18,7 +18,7 @@
 #include <nest_interact/port.h>
 #include <nest_interact/event_router.h>
 #include <nest_interact/setup.h>
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 
 namespace nest_interact {
 

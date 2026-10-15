@@ -29,7 +29,7 @@
 #include <nest_interact/clock.h>
 #include <nest_interact/connection.h>
 #include <nest_interact/application_graph.h>
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 
 namespace nest_interact
 {

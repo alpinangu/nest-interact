@@ -20,8 +20,8 @@
 #include <nest_interact/mpi_utils.h>
 #include <nest_interact/runtime.h>
 #include <nest_interact/parse.h>
-#include <interact-common/error.h>
-#include <interact-common/ioutils.h>
+#include <nest_interact/error.h>
+#include <nest_interact/ioutils.h>
 
 #include <strings.h>
 #include <fstream>

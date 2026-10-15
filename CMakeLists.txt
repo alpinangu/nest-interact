@@ -21,7 +21,6 @@ else()
 endif()
 option(NESTInteract_BUILD_PYTHON "Build the interact Python package" ${python_build_default})
 
-add_subdirectory(interact-common)
 add_subdirectory(interact)
 if(NESTInteract_BUILD_PYTHON)
   add_subdirectory(pyinteract)

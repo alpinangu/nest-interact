@@ -27,7 +27,7 @@
 #include <nest_interact/clock.h>
 #include <nest_interact/connector.h>
 #include <nest_interact/multibuffer.h>
-#include <interact-common/application_map.h>
+#include <nest_interact/application_map.h>
 #include <nest_interact/temporal.h>
 
 namespace nest_interact
