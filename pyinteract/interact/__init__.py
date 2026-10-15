@@ -19,4 +19,8 @@ else:
     from .pyinteract import *
 
 from .launch import launch
-cmake_prefix_path = str(Path(__file__).resolve().parent)
+
+_package_dir = Path(__file__).resolve().parent
+
+cmake_prefix_path = str(_package_dir)
+cmake_package_dir = str(_package_dir / "lib" / "cmake" / "NESTInteract")
