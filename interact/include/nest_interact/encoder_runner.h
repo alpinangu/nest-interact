@@ -43,6 +43,7 @@ private:
   void tick();
   void set_input_spiketrain( const EncodedSpikeTrains& trains );
   long tick_count;
+  int period;
 
   EncoderHandler* handler_; // borrowed; do not delete
 

@@ -33,6 +33,7 @@ EncoderRunner::EncoderRunner( EncoderHandler* handler )
   , port_in( nullptr )
   , port_out( nullptr )
   , tick_count( 0 )
+  , period( 200 )
 {
   port_in = new ContInPort();
   port_out = new EventOutPort();
@@ -53,8 +54,15 @@ EncoderRunner::init( int argc, char** argv )
 
   setup->config( "stoptime", &stoptime );
   setup->config( "timestep", &timestep );
+  setup->config( "period", &period );
 
   comm = setup->communicator();
+
+  if ( period <= 0 )
+  {
+    std::cout << "ERROR: period must be a positive integer, (received " << period << ")" << std::endl;
+    MPI_Abort( comm, 1 );
+  }
 
   int nProcesses;
   MPI_Comm_size( comm, &nProcesses );
@@ -86,7 +94,7 @@ EncoderRunner::run_loop()
 void
 EncoderRunner::tick()
 {
-  if ( ( tick_count + 1 ) % 200 != 0 )
+  if ( ( tick_count + 1 ) % period != 0 )
   {
     return;
   }

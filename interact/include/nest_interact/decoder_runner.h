@@ -42,6 +42,7 @@ private:
   void finalize();
   void tick();
   long tick_count;
+  int period;
 
   DecoderHandler* handler_; // borrowed; do not delete
   nest_interact::DecodedSpikes window_spikes;
