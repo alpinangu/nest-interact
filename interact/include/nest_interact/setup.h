@@ -19,6 +19,11 @@
  *  with NEST Interact. If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * @file setup.h
+ * @brief Entry point of the NEST Interact C++ API.
+ */
+
 #ifndef SETUP_H
 #define SETUP_H
 
@@ -36,19 +41,28 @@
 #include <nest_interact/temporal.h>
 #include <nest_interact/configuration.h>
 
-
-using std::string;
-
-#define MUSIC_DEFAULT_TIMEBASE 1e-9
-
 namespace nest_interact {
+
+  /**
+   * @brief Default timebase, in seconds.
+   *
+   * The timebase is the smallest time unit of an application: all
+   * simulation times are stored as integer multiples of it. An
+   * application can set its own value with the configuration
+   * variable `timebase`.
+   */
+  constexpr double DEFAULT_TIMEBASE = 1e-9;
 
   class Runtime;
 
-  /*
-   * This is the Setup object in the MUSIC API
+  /**
+   * @brief Initializes NEST Interact in one application process.
    *
-   * It is documented in section 4.3 of the MUSIC manual
+   * Setup is the first object an application creates. Its constructor
+   * initializes MPI, reads the configuration that `interact.launch()`
+   * passes to every process through the `_INTERACT_CONFIG_`
+   * environment variable, and creates the MPI communicator for this
+   * application.
    */
   
   class Setup {
@@ -56,56 +70,74 @@ namespace nest_interact {
     static const char* const opConfigFileName;
     static const char* const opAppLabel;
   public:
+    /**
+     * @brief Initializes MPI and the Setup object.
+     *
+     * Calls `MPI_Init`, so do not initialize MPI before this.
+     *
+     * @param argc Argument count from `main`, passed on to `MPI_Init`.
+     * @param argv Argument vector from `main`, passed on to `MPI_Init`.
+     */
     Setup (int& argc, char**& argv);
 
+    /**
+     * @brief Like Setup(int&, char**&), but initializes MPI with thread support.
+     *
+     * Calls `MPI_Init_thread` instead of `MPI_Init`.
+     *
+     * @param argc Argument count from `main`.
+     * @param argv Argument vector from `main`.
+     * @param required Requested thread support level, for example `MPI_THREAD_FUNNELED`.
+     * @param[out] provided Thread support level the MPI library provides. 
+     *        Setup does not check it; compare it with @p required yourself.
+     */
     Setup (int& argc, char**& argv, int required, int* provided);
 
+    /**
+     * @brief Releases the configuration and connection data.
+     *
+     * Called by the Runtime constructor. Applications do not delete
+     * a Setup themselves.
+     */
     ~Setup ();
 
+    /**
+     * @brief Returns the MPI communicator of this application.
+     *
+     * It contains only this application's processes.
+     * Use it instead of `MPI_COMM_WORLD`, which spans every application that `interact.launch()` started.
+     */
     MPI_Comm communicator ();
 
-    bool config (string var, string* result);
+    bool config (std::string var, std::string* result);
 
-    bool config (string var, int* result);
+    bool config (std::string var, int* result);
 
-    bool config (string var, double* result);
+    bool config (std::string var, double* result);
 
-    bool config (string var, bool* result);
+    bool config (std::string var, bool* result);
 
-    ContInputPort* publishContInput (string identifier);
+    ContInputPort* publishContInput (std::string identifier);
 
-    ContOutputPort* publishContOutput (string identifier);
+    ContOutputPort* publishContOutput (std::string identifier);
 
-    EventInputPort* publishEventInput (string identifier);
+    EventInputPort* publishEventInput (std::string identifier);
 
-    EventOutputPort* publishEventOutput (string identifier);
+    EventOutputPort* publishEventOutput (std::string identifier);
 
-    MessageInputPort* publishMessageInput (string identifier);
+    MessageInputPort* publishMessageInput (std::string identifier);
 
-    MessageOutputPort* publishMessageOutput (string identifier);
+    MessageOutputPort* publishMessageOutput (std::string identifier);
 
   private:
-    MPI_Comm comm;
-    Configuration* config_;
-    std::vector<Port*> ports_;
-    std::vector<Connection*>* connections_;
-    TemporalNegotiator* temporalNegotiator_;
-    double timebase_;
-    static bool isInstantiated_;
-    //a: There two are inisilised in fullInit, they simulate command-line arguments parsed from the Config file.
-    int& argc_;
-    char**& argv_;
+    MPI_Comm comm;                              ///< Communicator of this application.
+    Configuration* config_;                     ///< Parsed launcher configuration.
+    std::vector<Port*> ports_;                  ///< Port pointers registered by Port::Port() through Setup::addPort() and copied by Runtime.
+    std::vector<Connection*>* connections_;     ///< Connections registered by InputPort::mapImpl() and OutputPort::mapImpl() through Setup::addConnection() and deleted by Setup.
+    TemporalNegotiator* temporalNegotiator_;    ///< Used by Runtime to agree on timing between applications.
+    double timebase_;                           ///< Smallest time unit, in seconds.
+    static bool isInstantiated_;                ///< Prevents a second Setup in the same process.
 
-    bool launchedByMusic_;
-    bool postponeSetup_;
-    int color_;
-
-    // Since we don't want to expose this internal interface to the
-    // user we put the member functions in the private part and give
-    // these classes access through a friend declaration.  Classes are
-    // still expected not to access the internal data members
-    // directly.  A cleaner solution would be to split this class into
-    // one user API part and one internal interface part.
     friend class Runtime;
     friend class Port;
     friend class OutputPort;
@@ -115,15 +147,7 @@ namespace nest_interact {
     
     double timebase () { return timebase_; }
 
-    bool launchedByMusic ();
-
     void init (int& argc, char**& argv);
-
-    void maybeProcessMusicArgv (int& argc, char**& argv);
-
-    void maybePostponedSetup ();
-
-    void fullInit ();
 
     nest_interact::ConnectivityInfo* portConnectivity (const std::string localName);
 

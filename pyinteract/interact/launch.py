@@ -44,7 +44,7 @@ def _get_rank() -> int:
 
 def _serialize_config_value(value: ConfigValue) -> str:
     if isinstance(value, bool):
-        return "1" if value else "0"
+        return "true" if value else "false"
 
     return str(value)
 
@@ -109,7 +109,7 @@ def launch(config: InteractConfig) -> NoReturn:
         connectivity,
     )
 
-    os.environ["_MUSIC_CONFIG_"] = env
+    os.environ["_INTERACT_CONFIG_"] = env
 
     if current_app.config.working_dir is not None:
         os.chdir(current_app.config.working_dir)

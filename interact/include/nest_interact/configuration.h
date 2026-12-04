@@ -62,8 +62,6 @@ namespace nest_interact
 
     ~Configuration ();
 
-    void writeEnv ();
-
     bool lookup (std::string name);
 
     bool lookup (std::string name, int* result);
@@ -101,8 +99,6 @@ namespace nest_interact
     void init ();
 
     void parse (std::string configStr);
-
-    void write (std::ostringstream& env, Configuration* mask);
 
   };
 

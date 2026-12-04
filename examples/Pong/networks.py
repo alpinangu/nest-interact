@@ -349,10 +349,10 @@ class PongNetRSTDP:
 if __name__ == "__main__":
     nest.set_verbosity('M_WARNING')
     p1 = PongNetRSTDP(True)
-    p1.load_network_weights("./custom-decoder/rstdp_weights.pkl.gz")
+    p1.load_network_weights("./trained_weights.pkl.gz")
 
     run = 0
-    max_runs = 1000
+    max_runs = 600
     while run < max_runs:
 
         nest.Simulate(POLL_TIME)
@@ -382,7 +382,7 @@ if __name__ == "__main__":
             performance_data = net.get_performance_data()
             output["rewards"] = performance_data[0]
             output["weights"] = performance_data[1]
-            pickle.dump(output, file)
+            #pickle.dump(output, file)
 
     #p1.save_network_weights(os.path.join(out_dir, "rstdp_weights.pkl.gz"))
 

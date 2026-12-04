@@ -37,11 +37,11 @@ namespace nest_interact
 
   //a: This is the static constant string from Configuration class
   //a: It is the name of the environment variable that stores the config file adress
-  const char* const Configuration::configEnvVarName = "_MUSIC_CONFIG_";
+  const char* const Configuration::configEnvVarName = "_INTERACT_CONFIG_";
  // const char* const Configuration::mapFileName = "music.map";
 
   /*
-   * This is the syntax of the _MUSIC_CONFIG_ variable:
+   * This is the syntax of the _INTERACT_CONFIG_ variable:
    *
    * POSTPONE:COLOR means that configuration is postponed until the
    * first port is created.  At that time, the variable is expected to
@@ -150,38 +150,6 @@ namespace nest_interact
       }
 
   }
-
-  void
-  Configuration::write (std::ostringstream& env, Configuration* mask)
-  {
-    std::map<std::string, std::string>::iterator pos;
-    for (pos = dict_.begin (); pos != dict_.end (); ++pos)
-    {
-      std::string name = pos->first;
-      if (!(mask && mask->lookup (name)))
-      {
-        env << ':' << name << '=';
-        IOUtils::write (env, pos->second);
-      }
-    }
-  }
-
-
-  void
-  Configuration::writeEnv ()
-  {
-    std::ostringstream env;
-    //a:  We dont use this color
-    env << Name () << ':' << Color () << ':';
-    applications_->write (env);
-    env << ':';
-    connectivityMap_->write (env);
-    write (env, 0);
-    if (defaultConfig_ != NULL)
-      defaultConfig_->write (env, this);
-    setenv (configEnvVarName, env.str ().c_str (), 1);
-  }
-
 
   bool
   Configuration::lookup(std::string name)

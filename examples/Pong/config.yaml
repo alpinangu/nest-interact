@@ -20,7 +20,7 @@ applications:
 
   nest:
     binary: ./networks.py
-    np: 3
+    np: 1
 
   encoder:
     binary: ./Encoder.py

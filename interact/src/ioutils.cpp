@@ -21,7 +21,7 @@
 
 #include <cstdio>
 
-#include <interact-common/ioutils.h>
+#include <nest_interact/ioutils.h>
 
 namespace nest_interact 
 {

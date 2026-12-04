@@ -41,7 +41,6 @@ namespace nest_interact
     : mAgent (0)
   {
     checkInstantiatedOnce (isInstantiated_, "Runtime");
-    s->maybePostponedSetup ();
 
     app_name = s->applicationName ();
     leader_ = s->leader ();
@@ -65,42 +64,35 @@ namespace nest_interact
     Connections* connections = s->connections ();
 
     scheduler = new Scheduler (comm, leader_);
-    if (s->launchedByMusic ())
-      {
-        takeTickingPorts (s);
+    
+    takeTickingPorts (s);
 
-        // create a total order for connectors and
-        // establish connection to peers
-        connectToPeers (connections);
+    // create a total order for connectors and
+    // establish connection to peers
+    connectToPeers (connections);
 
-        // specialize connectors and fill up connectors vector
-        specializeConnectors (connections);
-        // from here we can start using the vector `connectors'
-        // negotiate where to route data and fill up subconnector vectors
-        spatialNegotiation ();
+    // specialize connectors and fill up connectors vector
+    specializeConnectors (connections);
+    // from here we can start using the vector `connectors'
+    // negotiate where to route data and fill up subconnector vectors
+    spatialNegotiation ();
 
-        // build data routing tables
-        buildTables (s);
-        takePreCommunicators ();
-        takePostCommunicators ();
-        // negotiate timing constraints for synchronizers
-        temporalNegotiation (s, connections);
+    // build data routing tables
+    buildTables (s);
+    takePreCommunicators ();
+    takePostCommunicators ();
+    // negotiate timing constraints for synchronizers
+    temporalNegotiation (s, connections);
 
-        sAgents.push_back (mAgent = new MulticommAgent (scheduler));
-        scheduler->setAgent (mAgent);
+    sAgents.push_back (mAgent = new MulticommAgent (scheduler));
+    scheduler->setAgent (mAgent);
 
-        sAgents.push_back (new UnicommAgent (scheduler));
-        scheduler->setAgent (sAgents[sAgents.size () - 1]);
+    sAgents.push_back (new UnicommAgent (scheduler));
+    scheduler->setAgent (sAgents[sAgents.size () - 1]);
 
-        // final initialization before simulation starts
-        initialize (s);
-      }
-    else
-      {
-	sAgents.push_back (new DummyAgent (scheduler));
-	scheduler->setAgent (sAgents[0]);
-	scheduler->initializeAgentState ();
-      }
+    // final initialization before simulation starts
+    initialize (s);
+
 
     delete s;
   }

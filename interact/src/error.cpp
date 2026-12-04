@@ -25,7 +25,7 @@
 #include <stdlib.h>
 
 //#include "nest/multi_network/mpi_utils.h"
-#include <interact-common/error.h>
+#include <nest_interact/error.h>
 
 namespace nest_interact {
 
@@ -49,7 +49,7 @@ namespace nest_interact {
   void
   error (std::string msg)
   {
-    std::cerr << "Error in MUSIC library: " << msg << std::endl;
+    std::cerr << "Error in NEST Interact library: " << msg << std::endl;
     error ();
   }
 

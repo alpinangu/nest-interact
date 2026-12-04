@@ -24,8 +24,8 @@
 #include <ostream>
 
 //Includes from multi_network
-#include <interact-common/ioutils.h>
-#include <interact-common/connectivity.h>
+#include <nest_interact/ioutils.h>
+#include <nest_interact/connectivity.h>
 
 namespace nest_interact
 {
