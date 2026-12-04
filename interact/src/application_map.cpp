@@ -26,8 +26,8 @@
 #include <string>
 
 //Includes from multi_network
-#include <interact-common/ioutils.h>
-#include <interact-common/application_map.h>
+#include <nest_interact/ioutils.h>
+#include <nest_interact/application_map.h>
 
 namespace nest_interact
 {
@@ -44,7 +44,7 @@ ApplicationInfo::write_app_dict(std::ostream& out)
     out << value;
   }
 }
-////////////////////////////
+
 ApplicationMap::ApplicationMap()
 {
 }
@@ -58,7 +58,6 @@ ApplicationMap::lookup (int color)
         return &*i;
     }
   return 0;
-
 }
 
 ApplicationInfo*
@@ -76,7 +75,7 @@ ApplicationMap::get_variable(int color, std::string const& key, std::string* res
 {
     ApplicationInfo* app_info = lookup(color);
     if (!app_info) 
-        return false;   // no such app
+        return false;   // No such app
 
     // Try the app‐specific dictionary
     if (auto opt = app_info->get_value(key)) 
@@ -89,7 +88,7 @@ ApplicationMap::get_variable(int color, std::string const& key, std::string* res
     // Fallback to global map
     auto it = globaldict_.find(key);
     if (it == globaldict_.end())
-        return false;   // no such key anywhere
+        return false;   // No such key anywhere
 
     if (auto pstr = &it->second) 
     {
@@ -118,33 +117,6 @@ ApplicationMap::add_local_dict (std::string app_name_, std::string var_name, std
 }
 
 void
-ApplicationMap::write_map (std::ostream& out)
-{
-  out << apps_.size();
-  for(auto it = apps_.begin(); it != apps_.end(); ++it)
-  {
-    out << ':';
-    out << it->name();
-    out << ':' << it->nProc();
-  }
-}
-
-  void
-  ApplicationMap::write (std::ostringstream& out)
-  {
-    //a: gives number of applications in the map,
-	  out << size ();
-	  for(auto it = apps_.begin(); it != apps_.end(); ++it)
-	  {
-		  out << ':';
-      //a: itterators points to the elements of the Map, which are application infos
-      //a: we print the names of the applications following the number of processes they use
-		  IOUtils::write (out, it->name ());
-		  out << ':' << it->nProc ();
-	  }
-  }
-
-void
 ApplicationMap::write_app_dict(std::ostream& out, int i)
 {
   apps_[i].write_app_dict(out);
@@ -163,68 +135,23 @@ ApplicationMap::write_global_dict(std::ostream& out)
   }
 }
 
-
 ApplicationInfo&
 ApplicationMap::appAt (int i)
 {
   return apps_[i];
 }
 
-int 
-ApplicationMap::assign_app(int rank)
-{
-    // Compute total number of ranks available
-    int totalProcs = 0;
-    for (auto const& app : apps_) {
-        totalProcs += app.nProc();
-    }
-
-    // Validate that the MPI rank is in [0, totalProcs)
-    if (rank < 0 || rank > totalProcs) {
-        //GIVE ERROR
-        exit(111);
-    }
-
-    // Find which app owns this rank
-    int cumulative = 0;
-    for (auto const& app : apps_) {
-        int nextBoundary = cumulative + app.nProc();
-        // rank ∈ [cumulative, nextBoundary)
-        if (rank < nextBoundary) {
-            return app.color();
-        }
-        cumulative = nextBoundary;
-    }
-
-    // Should never get here
-    //throw std::runtime_error("Failed to map rank to any application");
-}
-
-void 
-ApplicationMap::set_leaders()
-{
-    int offset = 0;                 // first rank in the current app block
-    for (auto& app : apps_) {
-      app.set_leader(offset);          
-      offset += app.nProc();      
-    }
-    // TODO: my_color not found ⇒ programming error
-}
-
 void
 ApplicationMap::read (std::istringstream& in)
 {
-  //a: The stream contains the number of applications first.
   int nApp;
   in >> nApp;
 
   for (int i = 0; i < nApp; ++i)
     {
       in.ignore ();
-      //a: reads the app name
       std::string name = IOUtils::read (in);
       in.ignore ();
-      //a: The next integer from the stream is the number of processes (np) this application is assigned.
       int np;
       in >> np;
 
@@ -244,18 +171,9 @@ int ApplicationMap::nProcesses()
   return n;
 }
 
-
-//a: my_app_label is the app name
-//a: Yes, exactly—the returned std::map<int,int> leaders has one entry for each distinct application color, where:
-//a: key = application color
-//a: value = the MPI rank of that color’s leader (i.e. the first rank in that color’s block)
-//a: EACH COLOR REPRESENTS AN APPLICATION
   std::map<int, int>
   ApplicationMap::assignLeaders (std::string my_app_label)
   {
-    //a:This snippet is setting up and performing a small all-to-all exchange so that every MPI rank ends up with a 
-    //a: complete table of “colors” (i.e. application IDs) for all ranks:
-    //---------
     std::map<int, int> leaders;
 
     int size;
@@ -267,10 +185,7 @@ int ApplicationMap::nProcesses()
     int *colors = new int[size];
     colors[rank] = lookup (my_app_label)->color ();
     MPI_Allgather (MPI_IN_PLACE, 0, MPI_INT, colors, 1, MPI_INT, MPI_COMM_WORLD);
-    //----------
 
-    //a:  every time you cross into a new application color as you walk through the rank list, 
-    //a: you mark that first rank of the block as the leader for that application.
     int prev_color = -1;
     for (int i = 0; i < size; ++i)
       {
@@ -282,23 +197,9 @@ int ApplicationMap::nProcesses()
             prev_color = colors[i];
           }
       }
-
-#ifdef MUSIC_DEBUG
-    /*  block for debugging */
-    std::ofstream outfile ("ranks");
-    for(int i = 0; i < nLeaders; ++i)
-      {
-        outfile<< i <<":";
-        for(int j = 0; j < gsize; ++j)
-        if(rbuf[j] == i) outfile<< " " << j;
-        outfile<<std::endl;
-      }
-    outfile<<std::endl;
-    outfile.close();
-    /*end of block */
-#endif // MUSIC_DEBUG
     delete[] colors;
     return leaders;
   }
+
 
 }
