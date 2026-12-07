@@ -5,6 +5,10 @@ NEST Interact is middleware that enables synchronized data exchange between simu
 It supports the exchange of spike events and continuous-valued data and provides a flexible encoding and decoding API 
 for user-defined conversions and transformations between data representations.
 
+<p align="center">
+  <img src="Interact_data_flow.png" alt="NEST Interact Data Flow" width="800">
+</p>
+
 ## What can you do with NEST Interact
 ### Closed-loop experiments:
 Connect your spiking neural network agents running in [NEST](https://www.nest-simulator.org/) to external environments, 
