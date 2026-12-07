@@ -16,10 +16,6 @@ Your network can receive observations and feedback from the environment and prod
 With the flexible encoding and decoding API, you can define custom functions to translate environment observations into neuronal spikes 
 and convert network activity into actions or other data representations. See the [Pong encoder example](https://github.com/alpinangu/nest-interact/blob/main/examples/Pong/Encoder.py).
 
-### Computational Neuroscience: 
-Should we coupling with NEURON? Should we reach out to them?
-
-
 ## Installation
 NEST Interact can be installed with its Python API or as a standalone C++ library.
 
@@ -62,11 +58,12 @@ target_link_libraries(<your_target>
 ### Locating a pip Installation
 The pip package includes the CMake configuration files and provides Python helpers to locate them.
 
-You can set NESTInteract_DIR directly:
+You can set `NESTInteract_DIR` directly:
 ```
--DNESTInteract_DIR="$(python -c 'import interact; print(interact.cmake_package_dir)')"
+cmake -S . -B build -DNESTInteract_DIR="$(python -c 'import interact; print(interact.cmake_package_dir)')"
 ```
--DCMAKE_PREFIX_PATH="$(python -c 'import interact; print(interact.cmake_prefix_path)')"
+
+Or add the package to `CMAKE_PREFIX_PATH`:
 ```
--DCMAKE_PREFIX_PATH="$(python -c 'import interact; print(interact.cmake_prefix_path)')"
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$(python -c 'import interact; print(interact.cmake_prefix_path)')"
 ```

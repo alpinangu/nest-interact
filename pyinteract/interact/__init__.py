@@ -34,6 +34,7 @@ else:
     from .pyinteract import *
 
 from .launch import launch
+from .environment import Environment
 
 _package_dir = Path(__file__).resolve().parent
 

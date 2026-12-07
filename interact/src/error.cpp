@@ -24,7 +24,6 @@
 #include <iostream>
 #include <stdlib.h>
 
-//#include "nest/multi_network/mpi_utils.h"
 #include <nest_interact/error.h>
 
 namespace nest_interact {

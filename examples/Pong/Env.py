@@ -185,18 +185,11 @@ datefmt = "%H:%M:%S"
 logging.basicConfig(level=level, format=format, datefmt=datefmt)
 
 ###
-setup = mn.Setup()
-timestep = float(setup.config("timestep"))
-
-out_p = setup.publishContOutput("out")
 out = np.array([0.0], dtype=np.double)
-out_p.map(out)
-
-inp_p = setup.publishContInput("in")
 readout = np.zeros(1, dtype=np.double)
-inp_p.map(readout)
 
-runtime = setup.runtime(timestep)
+runtime = mn.Environment(out, readout)
+timestep = runtime.timestep
 ###
 
 AIPong(args.out_dir).run_games(max_runs=args.runs)
