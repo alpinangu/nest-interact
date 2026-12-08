@@ -18,7 +18,7 @@ NEST Interact enables bidirectional communication between your neural network an
 Your network can receive observations and feedback from the environment and produce actions that influence it, creating a closed-loop interaction.
 
 With the flexible encoding and decoding API, you can define custom functions to translate environment observations into neuronal spikes 
-and convert network activity into actions or other data representations. See the [Pong encoder example](https://github.com/alpinangu/nest-interact/blob/main/examples/Pong/Encoder.py).
+and convert network activity into actions or other data representations. See the [Pong encoder example](examples/Pong/Encoder.py).
 
 ## Installation
 NEST Interact can be installed with its Python API or as a standalone C++ library.

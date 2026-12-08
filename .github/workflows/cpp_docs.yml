@@ -8,12 +8,6 @@ on:
       - 'interact/**'
       - 'doc/**'
       - 'CMakeLists.txt'
-  pull_request:
-    paths:
-      - '.github/workflows/cpp_docs.yml'
-      - 'interact/**'
-      - 'doc/**'
-      - 'CMakeLists.txt'
   workflow_dispatch:
 
 concurrency:
