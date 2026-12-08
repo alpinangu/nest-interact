@@ -6,7 +6,7 @@ It supports the exchange of spike events and continuous-valued data and provides
 for user-defined conversions and transformations between data representations.
 
 <p align="center">
-  <img src="Interact_data_flow.png" alt="NEST Interact Data Flow" width="800">
+  <img src="doc/developer_space/img/Interact_data_flow.png" alt="NEST Interact Data Flow" width="800">
 </p>
 
 ## What can you do with NEST Interact

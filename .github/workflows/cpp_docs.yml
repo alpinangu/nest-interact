@@ -1,0 +1,63 @@
+name: C++ API documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cpp_docs.yml'
+      - 'interact/**'
+      - 'doc/**'
+      - 'CMakeLists.txt'
+  pull_request:
+    paths:
+      - '.github/workflows/cpp_docs.yml'
+      - 'interact/**'
+      - 'doc/**'
+      - 'CMakeLists.txt'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen graphviz libopenmpi-dev
+
+      - name: Generate Doxygen documentation
+        run: |
+          cmake -S . -B build -DNESTInteract_BUILD_DOCS=ON
+          cmake --build build --target docs
+
+      - name: Show Doxygen warnings
+        run: cat build/doc/doxygen.log
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/doc/doxygen/html
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

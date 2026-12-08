@@ -36,6 +36,22 @@ else()
 endif()
 option(NESTInteract_BUILD_PYTHON "Build the interact Python package" ${python_build_default})
 
+option(NESTInteract_BUILD_DOCS "Build the C++ developer documentation with Doxygen" OFF)
+if(NESTInteract_BUILD_DOCS)
+  find_package(Doxygen REQUIRED COMPONENTS dot)
+  configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/doc/Doxyfile.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/doc/Doxyfile"
+    @ONLY
+  )
+  add_custom_target(docs
+    COMMAND Doxygen::doxygen "${CMAKE_CURRENT_BINARY_DIR}/doc/Doxyfile"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/doc"
+    COMMENT "Generating C++ API documentation with Doxygen"
+    VERBATIM
+  )
+endif()
+
 add_subdirectory(interact)
 if(NESTInteract_BUILD_PYTHON)
   add_subdirectory(pyinteract)
