@@ -104,7 +104,7 @@ cdef extern from "nest_interact/port.h" namespace "nest_interact":
         pass
 
     cdef cppclass CEventOutputPort "nest_interact::EventOutputPort"(CPort):
-        pass
+        void insertEvents(const double*, const int*, size_t, IndexType) nogil
 
     cdef cppclass CMessageInputPort "nest_interact::MessageInputPort"(CPort):
         pass

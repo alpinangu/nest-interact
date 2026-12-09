@@ -13,12 +13,17 @@
 #  You should have received a copy of the GNU General Public License along
 #  with NEST Interact. If not, see <https://www.gnu.org/licenses/>.
 
+import sys
+
 import interact
 from interact.config import InteractConfig
 
 import yaml
 
-with open("event.yaml") as f:
+# Usage: mpirun -np <total np> python launch.py [config.yaml]
+config_file = sys.argv[1] if len(sys.argv) > 1 else "event.yaml"
+
+with open(config_file) as f:
     config_yaml = yaml.safe_load(f)
 
 config_interact = InteractConfig.model_validate(config_yaml)
