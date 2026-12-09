@@ -31,7 +31,8 @@
 
 #if defined(OMPI_MAJOR_VERSION)
 #define OPENMPI
-#elif defined(HAVE_MPICH2)
+#elif defined(HAVE_MPICH2) || defined(MPICH_VERSION)
+// MPICH >= 2 (and its derivatives) define MPICH_VERSION and pass the rank in PMI_RANK
 #define MPICH2
 #else
 #define MPICH
