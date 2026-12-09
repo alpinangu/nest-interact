@@ -1,0 +1,51 @@
+#  This file is part of NEST Interact.
+#  Copyright (C) 2026 The NEST Initiative
+#
+#  NEST Interact is free software: you can redistribute it and/or modify it under
+#  the terms of the GNU General Public License as published by the Free
+#  Software Foundation, either version 3 of the License, or (at your option)
+#  any later version.
+#
+#  NEST Interact is distributed in the hope that it will be useful, but WITHOUT ANY
+#  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+#  FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+#  You should have received a copy of the GNU General Public License along
+#  with NEST Interact. If not, see <https://www.gnu.org/licenses/>.
+
+# Run with: mpirun -np 2 python launch.py
+#
+# The connection width must be 2 * W * H, with W, H the sensor size divided
+# by the binning factor (rounded up); camera_app.py reports the right value
+# if it does not match. Examples:
+#   synthetic 128 x 96, binning 1:     2 * 128 * 96  =     24576
+#   1280 x 720 sensor, binning 1:      2 * 1280 * 720 = 1843200
+#   1280 x 720 sensor, binning 4:      2 * 320 * 180  =   115200
+
+applications:
+  camera:
+    binary: ./camera_app.py
+    np: 1
+    variables:
+      source: synthetic   # or: camera (needs neuromorphic_drivers and a device)
+      binning: 1
+      iterator_timeout: 0.01
+      synthetic_width: 128
+      synthetic_height: 96
+      synthetic_rate: 1000000    # events/s
+      synthetic_packet: 0.001    # s
+      synthetic_realtime: false  # true: pace packets in wall-clock time
+
+  receiver:
+    binary: ./receiver.py
+    np: 1
+
+connections:
+  - sender: camera.out
+    receiver: receiver.in
+    width: 24576
+
+global_variables:
+  stoptime: 1.0
+  timestep: 0.001
+  buffer: 1
