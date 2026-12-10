@@ -486,6 +486,21 @@ namespace nest_interact {
     insertEventImpl(t, id);
   }
 
+
+  void
+  EventOutputPort::insertEvents (const double* t,
+				 const int* id,
+				 std::size_t n,
+				 Index::Type type)
+  {
+    // Like insertEvent, the router interprets id according to the index
+    // type the port was mapped with; type only mirrors that API.
+    if (type != Index::GLOBAL && type != Index::LOCAL)
+      error ("EventOutputPort::insertEvents: type must be GLOBAL or LOCAL");
+    for (std::size_t k = 0; k < n; ++k)
+      router->processEvent (t[k], id[k]);
+  }
+
   void
   EventOutputPort::buildTable ()
   {

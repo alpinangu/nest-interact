@@ -459,7 +459,7 @@ namespace nest_interact {
 			   int destRank,
 			   NegotiationIntervals& intervals)
   {
-    SpatialNegotiationData* data = &intervals[0];
+    SpatialNegotiationData* data = intervals.data ();
     int nIntervals = intervals.size ();
     // first send size
     MPI_Send (&nIntervals, 1, MPI_INT, destRank, SPATIAL_NEGOTIATION_MSG, comm);
@@ -481,7 +481,7 @@ namespace nest_interact {
     MPI_Recv (&nIntervals, 1, MPI_INT, sourceRank, SPATIAL_NEGOTIATION_MSG, comm,
 	      MPI_STATUS_IGNORE);
     intervals.resize (nIntervals);
-    MPI_Recv (&intervals[0],
+    MPI_Recv (intervals.data (),
 	      sizeof (SpatialNegotiationData) / sizeof (int)
 	      * nIntervals,
 	      MPI_INT,

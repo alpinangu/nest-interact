@@ -24,6 +24,7 @@
 
 // C++ includes:
 #include <mpi.h>
+#include <cstddef>
 #include <string>
 
 // Includes from nest_interact:
@@ -169,6 +170,17 @@ namespace nest_interact {
     void map (IndexMap* indices, Index::Type type, int maxBuffered);
     void insertEvent (double t, GlobalIndex id);
     void insertEvent (double t, LocalIndex id);
+    /**
+     * Insert n events at once: event k has time t[k] and index id[k].
+     * Equivalent to calling insertEvent (t[k], GlobalIndex (id[k])) or
+     * insertEvent (t[k], LocalIndex (id[k])) for each k, as selected by type,
+     * but avoids per-event call overhead for high-rate sources such as
+     * event cameras. The same rules as for insertEvent apply to the times.
+     */
+    void insertEvents (const double* t,
+		       const int* id,
+		       std::size_t n,
+		       Index::Type type);
     EventOutputPort (Setup* s, std::string id);
 
     using OutputPort::mapImpl;

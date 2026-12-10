@@ -291,6 +291,24 @@ cdef class EventOutputPort(Port):
         cdef CEventOutputPort* ptr = dc_CEventOutputPort(self.ptr)
         insertEventImpl(ptr, time, index)
 
+    def insertEvents(self, const double[::1] times, const int[::1] indices,
+                     IndexType t):
+        """
+        Insert a batch of events; same as calling insertEvent for each pair.
+        times: contiguous float64 array of event times (during current tick)
+        indices: contiguous int32 array of local or global indices
+        IndexType t: LOCAL|GLOBAL
+        The loop runs in C++ with the GIL released.
+        """
+        cdef Py_ssize_t n = times.shape[0]
+        cdef CEventOutputPort* ptr = dc_CEventOutputPort(self.ptr)
+        if indices.shape[0] != n:
+            raise ValueError("insertEvents: times and indices differ in length")
+        if n == 0:
+            return
+        with nogil:
+            ptr.insertEvents(&times[0], &indices[0], <size_t> n, t)
+
 cdef class MessageInputPort(Port):
     """
     Maps 'events' to handlers.

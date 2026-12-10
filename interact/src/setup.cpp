@@ -32,23 +32,24 @@
 namespace nest_interact {
 
   bool Setup::isInstantiated_ = false;
-  static std::string err_MPI_Init = "MPI_Init was called before the Setup constructor";
 
   Setup::Setup (int& argc, char**& argv)
   {
     checkInstantiatedOnce (isInstantiated_, "Setup");
-    if (mpi_is_initialized ())
-      errorRank (err_MPI_Init);
-    MPI_Init(&argc, &argv);
+    initializedMPI_ = !mpi_is_initialized ();
+    if (initializedMPI_)
+      MPI_Init (&argc, &argv);
     init(argc, argv);
   }
 
   Setup::Setup (int& argc, char**& argv, int required, int* provided)
   {
     checkInstantiatedOnce (isInstantiated_, "Setup");
-    if (mpi_is_initialized ())
-      errorRank (err_MPI_Init);
-    MPI_Init_thread (&argc, &argv, required, provided);
+    initializedMPI_ = !mpi_is_initialized ();
+    if (initializedMPI_)
+      MPI_Init_thread (&argc, &argv, required, provided);
+    else
+      MPI_Query_thread (provided);
     init (argc, argv);
   }
 

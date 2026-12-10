@@ -59,7 +59,7 @@ namespace nest_interact {
    * @brief Initializes NEST Interact in one application process.
    *
    * Setup is the first object an application creates. Its constructor
-   * initializes MPI, reads the configuration that `interact.launch()`
+   * initializes MPI unless the application has done so already, reads the configuration that `interact.launch()`
    * passes to every process through the `_INTERACT_CONFIG_`
    * environment variable, and creates the MPI communicator for this
    * application.
@@ -71,9 +71,11 @@ namespace nest_interact {
     static const char* const opAppLabel;
   public:
     /**
-     * @brief Initializes MPI and the Setup object.
+     * @brief Initializes MPI, if needed, and the Setup object.
      *
-     * Calls `MPI_Init`, so do not initialize MPI before this.
+     * Calls `MPI_Init` unless MPI is initialized already, for example by an
+     * application that loads Interact as a plug-in. Runtime::finalize() calls
+     * `MPI_Finalize` only if this constructor initialized MPI.
      *
      * @param argc Argument count from `main`, passed on to `MPI_Init`.
      * @param argv Argument vector from `main`, passed on to `MPI_Init`.
@@ -83,7 +85,8 @@ namespace nest_interact {
     /**
      * @brief Like Setup(int&, char**&), but initializes MPI with thread support.
      *
-     * Calls `MPI_Init_thread` instead of `MPI_Init`.
+     * Calls `MPI_Init_thread` instead of `MPI_Init`. If MPI is initialized
+     * already, @p provided is the level the application initialized it with.
      *
      * @param argc Argument count from `main`.
      * @param argv Argument vector from `main`.
@@ -136,6 +139,7 @@ namespace nest_interact {
     std::vector<Connection*>* connections_;     ///< Connections registered by InputPort::mapImpl() and OutputPort::mapImpl() through Setup::addConnection() and deleted by Setup.
     TemporalNegotiator* temporalNegotiator_;    ///< Used by Runtime to agree on timing between applications.
     double timebase_;                           ///< Smallest time unit, in seconds.
+    bool initializedMPI_;                       ///< Whether this Setup initialized MPI, so that Runtime::finalize() finalizes it.
     static bool isInstantiated_;                ///< Prevents a second Setup in the same process.
 
     friend class Runtime;
