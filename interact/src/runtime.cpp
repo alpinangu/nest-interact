@@ -53,6 +53,7 @@ namespace nest_interact
     localTime = Clock (s->timebase (), h);
 
     comm = s->communicator ();
+    finalizeMPI_ = s->initializedMPI_;
 
     /* remedius
      * copy ports in order to delete them afterwards (it was probably a memory leak in previous revision)
@@ -267,7 +268,8 @@ namespace nest_interact
         connector != connectors.end (); ++connector)
       (*connector)->freeIntercomm ();
 
-    MPI_Finalize ();
+    if (finalizeMPI_)
+      MPI_Finalize ();
   }
 
 

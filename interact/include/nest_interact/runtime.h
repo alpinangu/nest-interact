@@ -53,6 +53,7 @@ namespace nest_interact
     MPI_Comm
     communicator ();
 
+    /// Ends the run; calls `MPI_Finalize` if Setup initialized MPI.
     void
     finalize ();
     void
@@ -75,6 +76,7 @@ namespace nest_interact
     Scheduler *scheduler;
     std::vector<SchedulerAgent*> sAgents;
     MulticommAgent* mAgent;
+    bool finalizeMPI_;  // whether Setup initialized MPI
     static bool isInstantiated_;
 
     typedef std::vector<Connection*> Connections;
