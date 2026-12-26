@@ -68,6 +68,7 @@ ApplicationMap::lookup(std::string name)
     if(it->name() == name)
       return &*it;
   }
+  return nullptr;
 }
 
 bool

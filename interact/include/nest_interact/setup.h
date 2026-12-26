@@ -135,6 +135,7 @@ namespace nest_interact {
     std::vector<Port*> ports_;                  ///< Port pointers registered by Port::Port() through Setup::addPort() and copied by Runtime.
     std::vector<Connection*>* connections_;     ///< Connections registered by InputPort::mapImpl() and OutputPort::mapImpl() through Setup::addConnection() and deleted by Setup.
     TemporalNegotiator* temporalNegotiator_;    ///< Used by Runtime to agree on timing between applications.
+    bool launchedByInteract_;                   ///< False if the application runs standalone, without interact.launch().
     double timebase_;                           ///< Smallest time unit, in seconds.
     static bool isInstantiated_;                ///< Prevents a second Setup in the same process.
 
@@ -186,13 +187,7 @@ namespace nest_interact {
     
     void errorChecks ();
 
-    bool launchedWithExec (std::string &configStr);
-
-    bool launchedMPMD (int argc, char** argv, std::string& config);
-
-    void loadConfigFile (std::string filename, std::string &result);
-
-    bool getOption (int argc, char** argv, std::string option, std::string& result);
+    bool launchedByInteract () const { return launchedByInteract_; }
 
   };
   

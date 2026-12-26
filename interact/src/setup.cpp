@@ -79,13 +79,20 @@ namespace nest_interact {
   Setup::init (int& argc, char**& argv)
   {
     const char* configStr = std::getenv (Configuration::configEnvVarName);
-    if (configStr == nullptr || *configStr == '\0')
+    launchedByInteract_ = configStr != nullptr && *configStr != '\0';
+    connections_ = new std::vector<Connection*>; // destroyed by runtime
+
+    if (!launchedByInteract_)
     {
-      errorRank ("Missing _INTERACT_CONFIG_. Launch with interact.launch().");
+      // Standalone: a single application without connected ports
+      config_ = new Configuration ();
+      temporalNegotiator_ = nullptr;
+      timebase_ = DEFAULT_TIMEBASE;
+      comm = MPI_COMM_WORLD;
+      return;
     }
 
-    config_ = new Configuration(configStr);
-    connections_ = new std::vector<Connection*>; // destroyed by runtime
+    config_ = new Configuration (configStr);
 
     errorChecks();
     if (!config("timebase", &timebase_))
